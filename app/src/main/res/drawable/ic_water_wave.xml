@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="220dp"
+    android:viewportWidth="220"
+    android:viewportHeight="220">
+
+    <!-- Background transparent -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,0 H220 V220 H0 Z"/>
+
+    <!-- Wave fill clipped by ShapeableImageView circle in layout -->
+    <!-- Lower area with a smooth wave near the middle -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:fillAlpha="0.55"
+        android:pathData="M0,150 C55,140 95,160 140,150 C175,140 205,160 220,150 L220,220 L0,220 Z"/>
+
+    <!-- Optional second wave for depth -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:fillAlpha="0.35"
+        android:pathData="M0,158 C58,148 100,166 145,158 C180,148 208,166 220,160 L220,220 L0,220 Z"/>
+
+</vector>

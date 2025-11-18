@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="reminder_intervals">
+        <item>15m</item>
+        <item>30m</item>
+        <item>1h</item>
+        <item>2h</item>
+        <item>3h</item>
+        <item>4h</item>
+        <item>5h</item>
+        <item>10h</item>
+    </string-array>
+
+    <string-array name="notification_types">
+        <item>Sound</item>
+        <item>Vibration</item>
+        <item>Sound + Vibration</item>
+        <item>Silent</item>
+        <item>Notification only</item>
+    </string-array>
+</resources>
+

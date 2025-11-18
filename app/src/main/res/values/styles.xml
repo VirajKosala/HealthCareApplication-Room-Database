@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base ShapeAppearance overlay stub to satisfy references -->
+    <style name="ShapeAppearanceOverlay" />
+    <!-- Define base Material shape overlay to satisfy parent references -->
+    <style name="ShapeAppearanceOverlay.MaterialComponents" />
+
+    <!-- Base corner overlay used by some Material overlays -->
+    <style name="ShapeAppearanceOverlay.MaterialComponents.Corner" parent="ShapeAppearanceOverlay.MaterialComponents">
+        <item name="cornerFamily">rounded</item>
+    </style>
+
+    <!-- Full (circular) corner overlay -->
+    <style name="ShapeAppearanceOverlay.MaterialComponents.Corner.Full" parent="ShapeAppearanceOverlay.MaterialComponents.Corner">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Mood button style -->
+    <style name="MoodButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- Title text appearance for Mood screen -->
+    <style name="TitleMoodText" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textColor">@color/brand_green</item>
+    </style>
+
+    <!-- Outlined mood choice pill button -->
+    <style name="MoodChoiceOutlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/brand_green</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="strokeColor">@color/brand_green</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+</resources>
+

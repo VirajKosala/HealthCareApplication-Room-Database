@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="How are you feeling?"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:paddingBottom="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select your mood"
+            android:textStyle="bold"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"/>
+
+        <GridLayout
+            android:id="@+id/moodGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:rowCount="5"
+            android:alignmentMode="alignBounds"
+            android:useDefaultMargins="true">
+
+            <RadioButton android:id="@+id/rbHappy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="😊  Happy"/>
+            <RadioButton android:id="@+id/rbSad" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="😞  Sad"/>
+            <RadioButton android:id="@+id/rbAngry" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="😠  Angry"/>
+            <RadioButton android:id="@+id/rbAnxious" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="😰  Anxious"/>
+            <RadioButton android:id="@+id/rbCalm" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="😊  Calm"/>
+            <RadioButton android:id="@+id/rbLoved" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="🥰  Loved"/>
+            <RadioButton android:id="@+id/rbTired" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="😴  Tired"/>
+            <RadioButton android:id="@+id/rbThoughtful" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="🤔  Thoughtful"/>
+            <RadioButton android:id="@+id/rbExcited" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="🤩  Excited"/>
+            <RadioButton android:id="@+id/rbConfident" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="😎  Confident"/>
+        </GridLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add a note (optional)"
+            android:textStyle="bold"
+            android:paddingTop="12dp"
+            android:paddingBottom="6dp"/>
+
+        <EditText
+            android:id="@+id/dlgNoteBasic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minLines="3"
+            android:gravity="top|start"
+            android:hint="What's on your mind?"/>
+
+    </LinearLayout>
+</ScrollView>

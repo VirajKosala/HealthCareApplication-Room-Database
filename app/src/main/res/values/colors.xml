@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material Design Color Palette -->
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryDark">#3700B3</color>
+    <color name="colorAccent">#03DAC6</color>
+    <color name="colorWhite">#FFFFFF</color>
+    
+    <!-- Additional Colors -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray">#9AA3AF</color>
+    <color name="ash_color">#B0BEC5</color>
+    <color name="water_blue">#2196F3</color>
+    <color name="water_blue_light">#C7D2FE</color>
+    
+    <!-- Theme Colors -->
+    <color name="colorPrimaryVariant">@color/purple_700</color>
+    <color name="colorOnPrimary">@color/white</color>
+    <color name="colorSecondary">@color/teal_200</color>1234
+
+    <color name="colorSecondaryVariant">@color/teal_700</color>
+    <color name="colorOnSecondary">@color/black</color>
+    <color name="colorBackground">@color/white</color>
+    <color name="colorSurface">@color/white</color>
+    <color name="colorError">#B00020</color>
+    <color name="colorOnBackground">@color/black</color>
+    <color name="colorOnSurface">@color/black</color>
+    <color name="colorOnError">@color/white</color>
+    
+    <!-- Text Colors -->
+    <color name="colorTextPrimary">#DE000000</color>
+    <color name="colorTextSecondary">#8A000000</color>
+    <color name="colorDivider">#1F000000</color>
+    <!-- Dark ash used across layouts for secondary text labels -->
+    <color name="ash_dark">#4A5568</color>
+    <!-- Status Colors -->
+    <color name="colorSuccess">#4CAF50</color>
+    <color name="colorWarning">#FFC107</color>
+    <color name="colorInfo">#2196F3</color>
+
+    <!-- Brand Colors (Blush Pink Theme) -->
+    <!-- Primary blush pink for accents/buttons/chips (60%) -->
+    <color name="brand_green">#1976D2</color> <!-- switched to blue (600) while keeping key name -->
+    <!-- Light blue background for screens/cards -->
+    <color name="brand_green_light">#E3F2FD</color>
+
+    <!-- Actions -->
+    <color name="reminder_stop_bg">#2D3748</color> <!-- dark charcoal for Stop button -->
+
+    <!-- Text - dark ash for secondary labels on light backgrounds -->
+    <!-- Background - light ash for read notifications -->
+    <color name="ash_light">#EDF2F7</color>
+
+    <!-- Accent - dark blue for weekday text on date card -->
+    <color name="brand_blue_dark">#1E3A8A</color>
+
+    <!-- Toggle helpers are defined as selectors in res/color/ -->
+
+    <!-- Destructive/alert red (10%) -->
+    <color name="danger_red">#E53935</color>
+
+    <!-- Summary card backgrounds -->
+    <color name="summary_mood_bg">#E8FFF4</color>
+    <color name="summary_hydration_bg">#E6F0FF</color>
+    <color name="summary_habits_bg">#FFF4E5</color>
+    <color name="summary_sleep_bg">#F3E8FF</color>
+
+    <!-- Mood chart palette (theme-aligned) -->
+    <color name="mood_angry">#30B5FF</color> <!-- danger red -->
+    <color name="mood_happy">#EFD02F</color> <!-- bright yellow -->
+    <color name="mood_neutral">#9AA3AF</color> <!-- ash gray -->
+    <color name="mood_sad">#B71C1C</color> <!-- purple -->
+    <color name="mood_tired">#FF1D7D</color> <!-- amber -->
+</resources>

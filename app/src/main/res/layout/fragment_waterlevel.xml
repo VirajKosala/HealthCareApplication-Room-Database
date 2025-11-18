@@ -1,0 +1,811 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/brand_green_light"
+    tools:context=".ui.steps.StepsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header with Notification Bell -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp">
+
+            <TextView
+                android:id="@+id/waterHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Today"
+                android:textStyle="bold"
+                android:fontFamily="cursive"
+                android:textSize="22sp"
+                android:textColor="@android:color/black"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="@id/waterNotifButton"/>
+
+            <ImageButton
+                android:id="@+id/waterNotifButton"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/notifications"
+                android:padding="6dp"
+                app:srcCompat="@drawable/ic_notifications"
+                app:tint="@color/black"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Large water drop with overlay text and FAB -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="320dp"
+            android:layout_marginTop="12dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Custom gauge that clips water perfectly inside circle -->
+                <com.example.healthcare.ui.widgets.WaterGaugeView
+                    android:id="@+id/waterGauge"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Water gauge"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/waterAmountText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0ML"
+                        android:textColor="@android:color/black"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Percentage label pinned to top-right of the water section -->
+                <TextView
+                    android:id="@+id/waterPercentText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|center_vertical"
+                    android:layout_marginTop="44dp"
+                    android:text="0%"
+                    android:textColor="@android:color/black"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+
+            </FrameLayout>
+        </androidx.cardview.widget.CardView>
+
+        
+
+        <!-- Stats row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/cupsSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0/8"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="@android:color/black"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="(500ML cups)"
+                    android:textColor="@color/ash_dark"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="end">
+
+                <TextView
+                    android:id="@+id/dailyGoalMl"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="4000ML"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="@android:color/black"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Daily Goal"
+                    android:textColor="@color/ash_dark"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Cups indicator rows (two lines to avoid cutoff when many cups) -->
+        <LinearLayout
+            android:id="@+id/cupsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/cupsRowTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"/>
+
+            <LinearLayout
+                android:id="@+id/cupsRowBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <!-- Decrease/Increase controls side-by-side -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:visibility="gone">
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/removeCupFab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:contentDescription="Remove water"
+                app:backgroundTint="@android:color/darker_gray"
+                app:srcCompat="@drawable/ic_water_drop"
+                app:tint="@android:color/white"
+                android:visibility="gone" />
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/addCupFab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="Add water"
+                app:backgroundTint="@color/water_blue"
+                app:srcCompat="@drawable/ic_water_drop"
+                app:tint="@android:color/white"
+                android:visibility="gone" />
+
+            
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/removeCustomMlButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:text="Remove"
+                android:textAllCaps="false"
+                android:textColor="@color/brand_green"
+                app:strokeColor="@color/brand_green"
+                app:strokeWidth="1dp"
+                app:cornerRadius="24dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:backgroundTint="@android:color/transparent" />
+
+            <!-- Custom add (50ml..1000ml) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/customAddMlInputLayout"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                app:boxBackgroundMode="outline"
+                app:boxBackgroundColor="@color/brand_green_light"
+                app:boxStrokeColor="@color/brand_green"
+                app:boxStrokeWidthFocused="2dp"
+                app:hintEnabled="false">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/customAddMlInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:minHeight="0dp"
+                    android:inputType="number"
+                    android:digits="0123456789"
+                    android:gravity="center_vertical|end"
+                    android:textColor="@android:color/black"
+                    android:textSize="18sp"
+                    android:includeFontPadding="false"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/addCustomMlButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:text="Add"
+                android:textAllCaps="false"
+                android:textColor="@color/brand_green"
+                app:strokeColor="@color/brand_green"
+                app:strokeWidth="1dp"
+                app:cornerRadius="24dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:backgroundTint="@android:color/transparent" />
+        </LinearLayout>
+
+        <!-- Adjust Water Level panel -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/adjustWaterCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Adjust Water Level"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/black"
+                    android:layout_marginBottom="8dp"/>
+
+                <!-- +/- row with center amount -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAdjustMinus"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="-"
+                        android:textAllCaps="false"
+                        android:textSize="18sp"
+                        android:textColor="@color/brand_green"
+                        app:strokeColor="@color/brand_green"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="20dp"
+                        app:backgroundTint="@android:color/transparent"/>
+
+                    <TextView
+                        android:id="@+id/adjustAmountText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="300 ml"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="@android:color/black"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAdjustPlus"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="+"
+                        android:textAllCaps="false"
+                        android:textSize="18sp"
+                        android:textColor="@color/brand_green"
+                        app:strokeColor="@color/brand_green"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="20dp"
+                        app:backgroundTint="@android:color/transparent"/>
+                </LinearLayout>
+
+                <!-- Preset buttons row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPreset100"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="100 ml"
+                        android:textAllCaps="false"
+                        android:textColor="@color/brand_green"
+                        app:strokeColor="@color/brand_green"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="20dp"
+                        app:backgroundTint="@android:color/transparent"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPreset250"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="250 ml"
+                        android:textAllCaps="false"
+                        android:textColor="@color/brand_green"
+                        app:strokeColor="@color/brand_green"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="20dp"
+                        app:backgroundTint="@android:color/transparent"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPreset500"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="500 ml"
+                        android:textAllCaps="false"
+                        android:textColor="@color/brand_green"
+                        app:strokeColor="@color/brand_green"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="20dp"
+                        app:backgroundTint="@android:color/transparent"/>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSaveToToday"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Save to Today"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:layout_marginBottom="8dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRemoveWater"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Remove Water"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    app:backgroundTint="@color/ash_color"
+                    app:cornerRadius="24dp" />
+
+                <TextView
+                    android:id="@+id/todayTotalText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp"
+                    android:text="Today: 0 ml"
+                    android:textColor="@android:color/black"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Set Daily Goal (ml) editor placed under the water section and above Hydration Reminder -->
+        <LinearLayout
+            android:id="@+id/waterLevelGoalRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Daily Goal (ml)"
+                android:textColor="@android:color/black" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/waterLevelGoalInputLayout"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                android:layout_width="120dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                app:boxBackgroundMode="outline"
+                app:boxStrokeColor="@color/brand_green"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxBackgroundColor="@color/water_blue_light"
+                app:hintEnabled="false">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/waterLevelGoalInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:minHeight="0dp"
+                    android:inputType="number"
+                    android:digits="0123456789"
+                    android:gravity="center_vertical|end"
+                    android:textColor="@android:color/black"
+                    android:textSize="16sp"
+                    android:includeFontPadding="false"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/waterLevelGoalSaveButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:text="Save"
+                android:textAllCaps="false"
+                android:textColor="@color/brand_green"
+                app:strokeColor="@color/brand_green"
+                app:strokeWidth="1dp"
+                app:cornerRadius="22dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:backgroundTint="@android:color/transparent" />
+        </LinearLayout>
+
+        <!-- Hydration Reminder Card (Green Theme) - moved to bottom -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/hydrationReminderCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="Hydration Reminder"
+                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1" />
+
+                <!-- Reminder Interval -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:endIconMode="dropdown_menu"
+                    app:endIconTint="@color/brand_green"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/brand_green"
+                    app:boxStrokeWidthFocused="2dp">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/reminderIntervalInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Reminder Interval"
+                        android:inputType="none"
+                        android:textColor="@android:color/black"
+                        android:textColorHint="@android:color/darker_gray"
+                        android:dropDownHeight="320dp"
+                        android:dropDownVerticalOffset="4dp"
+                        android:popupBackground="@android:color/white"
+                        />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Start Time -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/brand_green"
+                    app:boxStrokeWidthFocused="2dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/startTimeInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:hint="Start Time"
+                        android:text="08:00 AM"
+                        android:textColor="@android:color/black"
+                        android:textColorHint="@android:color/darker_gray" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Notification Type -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:endIconMode="dropdown_menu"
+                    app:endIconTint="@color/brand_green"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/brand_green"
+                    app:boxStrokeWidthFocused="2dp">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/notificationTypeInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Notification Type"
+                        android:inputType="none"
+                        android:textColor="@android:color/black"
+                        android:textColorHint="@android:color/darker_gray"
+                        android:dropDownHeight="320dp"
+                        android:dropDownVerticalOffset="4dp"
+                        android:popupBackground="@android:color/white"
+                        />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Active Days -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Active Days"
+                    android:layout_marginBottom="8dp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/activeDaysGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:singleLine="false"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="8dp"
+                    app:selectionRequired="false"
+                    app:singleSelection="false">
+
+                    <!-- Day Chips -->
+                    <com.google.android.material.chip.Chip
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mon"
+                        android:checkable="true"
+                        android:textStyle="bold"
+                        android:textColor="@color/chip_text_green_selector"
+                        app:chipBackgroundColor="@color/chip_green_selector"
+                        app:chipStrokeColor="@color/brand_green"
+                        app:chipStrokeWidth="1dp"/>
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tue"
+                        android:checkable="true"
+                        android:textStyle="bold"
+                        android:textColor="@color/chip_text_green_selector"
+                        app:chipBackgroundColor="@color/chip_green_selector"
+                        app:chipStrokeColor="@color/brand_green"
+                        app:chipStrokeWidth="1dp"/>
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Wed"
+                        android:checkable="true"
+                        android:textStyle="bold"
+                        android:textColor="@color/chip_text_green_selector"
+                        app:chipBackgroundColor="@color/chip_green_selector"
+                        app:chipStrokeColor="@color/brand_green"
+                        app:chipStrokeWidth="1dp"/>
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Thu"
+                        android:checkable="true"
+                        android:textStyle="bold"
+                        android:textColor="@color/chip_text_green_selector"
+                        app:chipBackgroundColor="@color/chip_green_selector"
+                        app:chipStrokeColor="@color/brand_green"
+                        app:chipStrokeWidth="1dp"/>
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fri"
+                        android:checkable="true"
+                        android:textStyle="bold"
+                        android:textColor="@color/chip_text_green_selector"
+                        app:chipBackgroundColor="@color/chip_green_selector"
+                        app:chipStrokeColor="@color/brand_green"
+                        app:chipStrokeWidth="1dp"/>
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sat"
+                        android:checkable="true"
+                        android:textStyle="bold"
+                        android:textColor="@color/chip_text_green_selector"
+                        app:chipBackgroundColor="@color/chip_green_selector"
+                        app:chipStrokeColor="@color/brand_green"
+                        app:chipStrokeWidth="1dp"/>
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sun"
+                        android:checkable="true"
+                        android:textStyle="bold"
+                        android:textColor="@color/chip_text_green_selector"
+                        app:chipBackgroundColor="@color/chip_green_selector"
+                        app:chipStrokeColor="@color/brand_green"
+                        app:chipStrokeWidth="1dp"/>
+                </com.google.android.material.chip.ChipGroup>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/startRemindersButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Start Reminders"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    app:cornerRadius="12dp"
+                    app:backgroundTint="@color/brand_green" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/stopRemindersButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Stop Reminders"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    app:cornerRadius="12dp"
+                    app:backgroundTint="@android:color/darker_gray"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/reminderStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="Reminders are inactive."
+                    android:textColor="@color/ash_dark" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Weekly Water Chart Card (moved from Home) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/waterChartCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/waterChartTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Weekly Water Intake"
+                        android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
+                        android:textStyle="bold"/>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnToggleWaterChart"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Monthly"
+                        android:textAllCaps="false"
+                        android:textColor="@color/brand_green"
+                        app:strokeColor="@color/brand_green"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="18dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:backgroundTint="@android:color/transparent"/>
+                </LinearLayout>
+
+                <com.example.healthcare.ui.widgets.WeeklyWaterChartView
+                    android:id="@+id/weeklyWaterChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:background="@color/brand_green_light"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+</ScrollView>
+
+<!-- Weekly Water Chart Card moved from Home -->
+<!-- Placed at the bottom of the page content (inside ScrollView above). If needed, relocate within the LinearLayout. -->
+

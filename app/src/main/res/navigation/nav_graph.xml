@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.healthcare.ui.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/navigation_habits"
+        android:name="com.example.healthcare.ui.habits.HabitsFragment"
+        android:label="@string/title_habits"
+        tools:layout="@layout/fragment_habits" />
+
+    <fragment
+        android:id="@+id/navigation_steps"
+        android:name="com.example.healthcare.ui.steps.StepsFragment"
+        android:label="@string/title_water"
+        tools:layout="@layout/fragment_waterlevel" />
+
+    <fragment
+        android:id="@+id/navigation_mood"
+        android:name="com.example.healthcare.ui.mood.MoodFragment"
+        android:label="@string/title_mood"
+        tools:layout="@layout/fragment_mood" />
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.example.healthcare.ui.settings.SettingsFragment"
+        android:label="@string/title_profile"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.example.healthcare.ui.profile.ProfileFragment"
+        android:label="@string/title_profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/navigation_notifications"
+        android:name="com.example.healthcare.ui.notifications.NotificationsFragment"
+        android:label="@string/notifications"
+        tools:layout="@layout/fragment_notifications" />
+
+    <fragment
+        android:id="@+id/navigation_steps_chart"
+        android:name="com.example.healthcare.ui.steps.StepsChartFragment"
+        android:label="@string/title_steps"
+        tools:layout="@layout/fragment_steps_chart" />
+
+    <fragment
+        android:id="@+id/navigation_mood_charts"
+        android:name="com.example.healthcare.ui.mood.MoodChartsFragment"
+        android:label="@string/title_mood"
+        tools:layout="@layout/fragment_mood_charts" />
+
+</navigation>
+

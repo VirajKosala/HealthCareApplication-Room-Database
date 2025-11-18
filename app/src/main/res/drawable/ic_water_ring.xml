@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="260dp"
+    android:viewportWidth="260"
+    android:viewportHeight="260">
+
+    <!-- Outer light ring (softer) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#DDE3FF"
+        android:strokeWidth="10"
+        android:pathData="M130,10 A120,120 0 1 1 129.99,10" />
+
+    <!-- Accent progress arc (short, subtle) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#5B5FEF"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:pathData="M130,10 A120,120 0 0 1 170,20" />
+
+</vector>

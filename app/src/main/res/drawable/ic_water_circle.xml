@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="220dp"
+    android:viewportWidth="220"
+    android:viewportHeight="220">
+
+    <!-- Outer light ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C7D2FE"  
+        android:strokeWidth="10"
+        android:pathData="M110,10 A100,100 0 1 1 109.99,10" />
+
+    <!-- Progress ring segment (decorative) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#6366F1"  
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:pathData="M110,10 A100,100 0 0 1 160,30" />
+
+    <!-- Inner circle background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#C7D2FE"
+        android:strokeWidth="0"
+        android:pathData="M110,30 a80,80 0 1 0 0.1,0 z" />
+
+    <!-- Water fill (simple wave-like shape) -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:fillAlpha="0.65"
+        android:pathData="M30,120 C60,100 90,140 120,120 C150,100 180,140 210,120 L210,190 A80,80 0 0 1 30,190 Z" />
+
+</vector>
